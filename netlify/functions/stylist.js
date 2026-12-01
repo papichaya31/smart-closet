@@ -10,6 +10,7 @@ exports.handler = async (event) => {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
+    console.error('ERROR: Missing GEMINI_API_KEY');
     return { statusCode: 500, headers, body: JSON.stringify({ error: 'ยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Netlify' }) };
   }
 
@@ -52,6 +53,7 @@ exports.handler = async (event) => {
 
     const data = await response.json();
     if (!response.ok) {
+      console.error('GEMINI API ERROR:', response.status, JSON.stringify(data));
       return { statusCode: response.status, headers, body: JSON.stringify({ error: data.error?.message || 'Gemini API Error' }) };
     }
 
@@ -68,6 +70,7 @@ exports.handler = async (event) => {
       })
     };
   } catch (err) {
+    console.error('SERVER CATCH ERROR:', err.message);
     return { statusCode: 500, headers, body: JSON.stringify({ error: 'AI Error: ' + err.message }) };
   }
 };
