@@ -35,32 +35,54 @@ exports.handler = async (event) => {
 สภาพอากาศ: ${weather || '29°C อากาศอุ่น'}
 ตู้เสื้อผ้า: ${JSON.stringify(wardrobe)}`;
 
-    const response = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-goog-api-key': apiKey
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: fullPrompt }]
-            }
-          ],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.7
-          }
-        })
-      }
-    );
+    // ลิสต์โมเดลสำรอง เรียงจากตัวที่ตอบไวและไม่ค่อยติด 503
+    const models = [
+      'gemini-flash-lite-latest',
+      'gemini-flash-latest',
+      'gemini-2.0-flash'
+    ];
 
-    const data = await response.json();
-    if (!response.ok) {
-      console.error('GEMINI API ERROR:', response.status, JSON.stringify(data));
-      return { statusCode: response.status, headers, body: JSON.stringify({ error: data.error?.message || 'Gemini API Error' }) };
+    let data = null;
+    let lastStatus = 500;
+    let lastError = 'Gemini API Error';
+
+    for (const model of models) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: fullPrompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.7
+            }
+          })
+        }
+      );
+
+      const resData = await response.json();
+
+      if (response.ok) {
+        console.log('SUCCESS WITH MODEL:', model);
+        data = resData;
+        break;
+      }
+
+      lastStatus = response.status;
+      lastError = resData.error?.message || 'Gemini API Error';
+      console.error(`MODEL ${model} FAILED (${response.status}):`, lastError);
+
+      // ถ้าเป็น Error 400/403 (เช่น คีย์ผิด) ให้หยุดทันที ไม่ต้องลองโมเดลอื่น
+      if (response.status === 400 || response.status === 403) break;
+    }
+
+    if (!data) {
+      return { statusCode: lastStatus, headers, body: JSON.stringify({ error: lastError }) };
     }
 
     let rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
