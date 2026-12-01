@@ -32,14 +32,12 @@
     }
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    /* เพิ่มพื้นที่ด้านล่างบนมือถือไม่ให้ป้าย Netlify บังเมนู */
+/* เพิ่มพื้นที่ด้านล่างบนมือถือให้เลื่อนหนีป้าย Netlify ได้ */
 @media (max-width: 768px) {
   body {
-    padding-bottom: 70px !important;
+    padding-bottom: 80px !important;
   }
-  nav, .bottom-nav, .mobile-nav {
-    bottom: 50px !important;
-  }
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
