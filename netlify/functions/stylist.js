@@ -20,33 +20,39 @@ exports.handler = async (event) => {
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'ไม่มีเสื้อผ้าที่พร้อมใส่ในตู้' }) };
     }
 
-    const systemInstruction = `
+    const fullPrompt = `
 คุณคือ AI Fashion Stylist มืออาชีพของเว็บ CHROMA พูดจาสุภาพ เป็นกันเอง (ภาษาไทย)
 1. อ่านความต้องการของผู้ใช้และสภาพอากาศ
 2. เลือกไอเทมจากรายการ wardrobe ที่มีให้เท่านั้น จำนวน 2-4 ชิ้น พร้อมแมตช์เครื่องประดับ
-3. ตอบกลับเป็น JSON รูปแบบนี้เท่านั้น:
+3. ตอบกลับเป็น JSON รูปแบบนี้เท่านั้น ห้ามมีข้อความอื่นปน:
 {
   "selectedIds": [ตัวเลข id ของไอเทมที่เลือก],
   "title": "ชื่อลุคสั้นๆ ไม่เกิน 6 คำ",
   "advice": "เหตุผลที่จับคู่ชุดนี้และทริคการแต่งตัว 2-3 ประโยค"
-}`;
+}
 
-    const userContent = `
 ความต้องการ: "${prompt || 'จัดชุดที่ใส่สบาย ดูดี เหมาะกับวันนี้'}"
 สภาพอากาศ: ${weather || '29°C อากาศอุ่น'}
 ตู้เสื้อผ้า: ${JSON.stringify(wardrobe)}`;
 
     const response = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lastest:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
+          'X-goog-api-key': apiKey
         },
         body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: systemInstruction + '\n' + userContent }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.7 }
+          contents: [
+            {
+              parts: [{ text: fullPrompt }]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.7
+          }
         })
       }
     );
@@ -57,7 +63,8 @@ exports.handler = async (event) => {
       return { statusCode: response.status, headers, body: JSON.stringify({ error: data.error?.message || 'Gemini API Error' }) };
     }
 
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    let rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
     const parsed = JSON.parse(rawText);
 
     return {
