@@ -30,13 +30,8 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    .scrollbar-hide::-webkit-scrollbar {
-      display: none;
-    }
-    .scrollbar-hide {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -44,13 +39,11 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
     <div class="max-w-6xl mx-auto glass-card border border-white/70 rounded-full px-4 sm:px-6 py-2.5 shadow-sm flex items-center justify-between gap-3">
-      <!-- Brand -->
       <button onclick="switchTab('today')" class="flex items-center gap-2.5 text-left">
         <div class="w-9 h-9 rounded-full bg-[#99c0d1] text-white flex items-center justify-center font-bold text-base shadow-sm">✦</div>
         <span class="text-lg sm:text-xl font-bold tracking-wider text-[#2d3748]">CHROMA</span>
       </button>
 
-      <!-- Desktop Menu -->
       <nav class="hidden md:flex items-center gap-1 bg-[#d5e2c7]/50 p-1 rounded-full">
         <button onclick="switchTab('today')" id="nav-today" class="nav-btn px-5 py-1.5 rounded-full text-sm font-bold transition bg-[#2d3748] text-white shadow-sm">วันนี้</button>
         <button onclick="switchTab('stylist')" id="nav-stylist" class="nav-btn px-5 py-1.5 rounded-full text-sm font-bold transition text-slate-600 hover:text-slate-900">AI Stylist</button>
@@ -61,7 +54,6 @@
         </button>
       </nav>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-2 sm:gap-3">
         <div class="hidden lg:flex items-center gap-1.5 text-xs bg-[#ffedd9] text-slate-700 px-3 py-1.5 rounded-full font-bold">
           <span id="header-weather-icon">🌤️</span>
@@ -99,33 +91,28 @@
 
     <!-- ==================== TAB 1: TODAY ==================== -->
     <section id="tab-today" class="space-y-6">
-      <!-- Greeting -->
       <div class="glass-card rounded-3xl p-6 border border-white/70 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <span id="today-date-label" class="inline-block text-xs font-bold bg-[#ffedd9] text-slate-700 px-3 py-1 rounded-full">กำลังโหลดวันที่...</span>
           <h1 class="text-2xl sm:text-3xl font-bold mt-2 text-[#2d3748]">สวัสดี, <span id="greeting-name">ยดา</span>!</h1>
-          <p class="text-sm text-slate-600 mt-1">วันนี้จะไปไหน พิมพ์บอก AI ให้ช่วยหยิบชุดที่พร้อมใส่ในตู้ได้เลย</p>
+          <p class="text-sm text-slate-600 mt-1">วันนี้จะไปไหน พิมพ์บอก Gemini AI ให้ช่วยหยิบชุดที่พร้อมใส่ในตู้ได้เลย</p>
         </div>
         <button onclick="rerollTodayOutfit()" class="bg-[#99c0d1] hover:bg-[#82b0c4] text-white px-5 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition">
           🎲 สุ่มลุคใหม่จากตู้
         </button>
       </div>
 
-      <!-- Main Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Today's Outfit Card -->
         <div class="lg:col-span-2 glass-card rounded-3xl p-6 border border-white/70 shadow-sm flex flex-col justify-between gap-5">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="bg-[#d5e2c7] text-[#2d3748] text-xs font-bold px-3 py-1 rounded-full">AI PICK FOR YOU</span>
               <span id="today-match-tag" class="text-xs text-slate-500 font-medium">แมตช์พร้อมเครื่องประดับ</span>
             </div>
-            <button onclick="toggleTodayFavorite()" id="today-fav-btn" class="text-xl hover:scale-110 transition" title="ถูกใจลุคนี้">🤍</button>
+            <button onclick="toggleTodayFavorite()" id="today-fav-btn" class="text-xl hover:scale-110 transition">🤍</button>
           </div>
 
-          <div id="today-outfit-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/70 p-4 rounded-2xl border border-dashed border-[#99c0d1]/60">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="today-outfit-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/70 p-4 rounded-2xl border border-dashed border-[#99c0d1]/60"></div>
 
           <div class="pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
@@ -138,7 +125,6 @@
           </div>
         </div>
 
-        <!-- Lucky Color & Weather -->
         <div class="space-y-4">
           <div class="glass-card rounded-3xl p-5 border border-white/70 shadow-sm bg-[#d5e2c7]/60 flex items-center justify-between gap-3">
             <div>
@@ -160,9 +146,9 @@
         </div>
       </div>
 
-      <!-- Free-text Quick Prompt (No preset buttons) -->
+      <!-- Free-text Quick Prompt -->
       <div class="glass-card rounded-3xl p-6 border border-white/70 shadow-sm space-y-3">
-        <label for="today-prompt-input" class="block font-bold text-base text-[#2d3748]">วันนี้มีแพลนไปไหน? พิมพ์บอก AI ได้เลย</label>
+        <label for="today-prompt-input" class="block font-bold text-base text-[#2d3748]">วันนี้มีแพลนไปไหน? พิมพ์บอก Gemini AI ได้เลย</label>
         <div class="flex flex-col sm:flex-row gap-3">
           <input
             id="today-prompt-input"
@@ -170,8 +156,8 @@
             class="flex-1 bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#99c0d1]"
             placeholder="พิมพ์ความต้องการของคุณ เช่น ไปคาเฟ่ถ่ายรูปแสงเย็น ขอใส่หมวกกับสร้อยคอเงิน..."
           />
-          <button onclick="runTodayPrompt()" class="bg-[#99c0d1] hover:bg-[#82b0c4] text-white px-6 py-3 rounded-2xl text-sm font-bold shadow-sm transition whitespace-nowrap">
-            ✨ จัดชุดตามนี้
+          <button id="today-prompt-btn" onclick="runTodayPrompt()" class="bg-[#99c0d1] hover:bg-[#82b0c4] text-white px-6 py-3 rounded-2xl text-sm font-bold shadow-sm transition whitespace-nowrap">
+            ✨ ให้ AI จัดชุด
           </button>
         </div>
       </div>
@@ -180,12 +166,11 @@
     <!-- ==================== TAB 2: AI STYLIST ==================== -->
     <section id="tab-stylist" class="hidden max-w-3xl mx-auto space-y-6">
       <div class="space-y-2">
-        <span class="inline-block bg-[#2d3748] text-white text-[11px] font-bold px-3 py-1 rounded-full tracking-wider">AI PERSONAL STYLIST</span>
+        <span class="inline-block bg-[#2d3748] text-white text-[11px] font-bold px-3 py-1 rounded-full tracking-wider">GEMINI AI PERSONAL STYLIST</span>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#2d3748]">วันนี้อยากแต่งตัวไปไหน?</h1>
-        <p class="text-sm text-slate-700">พิมพ์บอกความต้องการ โอกาส สไตล์ โทนสี หรือเครื่องประดับที่อยากใส่ เพื่อให้ AI จับคู่จากเสื้อผ้าที่พร้อมใช้ในตู้ของคุณ</p>
+        <p class="text-sm text-slate-700">พิมพ์บอกความต้องการ โอกาส สไตล์ โทนสี หรือเครื่องประดับที่อยากใส่ เพื่อให้ Gemini AI วิเคราะห์และจับคู่จากเสื้อผ้าที่พร้อมใช้ในตู้ของคุณ</p>
       </div>
 
-      <!-- Free-Text Only Card -->
       <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/70 shadow-sm space-y-5">
         <div class="space-y-2">
           <label for="stylist-prompt" class="block font-bold text-base text-[#2d3748]">พิมพ์ความต้องการให้ AI วิเคราะห์</label>
@@ -196,21 +181,18 @@
             placeholder="พิมพ์บอกรายละเอียดได้เลย เช่น ไปเรียนพิเศษตอนบ่าย ขอชุดมินิมอลคล่องตัวโทนสีครีม ใส่หมวกแก๊ปกับกำไลข้อมือ..."
           ></textarea>
         </div>
-        <button onclick="runAIStylist()" class="w-full bg-[#2d3748] hover:bg-black text-white font-bold py-4 rounded-2xl shadow-sm transition text-base">
-          ✨ ให้ AI สร้างลุคพร้อมแมตช์ Accessories
+        <button id="stylist-submit-btn" onclick="runAIStylist()" class="w-full bg-[#2d3748] hover:bg-black text-white font-bold py-4 rounded-2xl shadow-sm transition text-base">
+          ✨ ให้ Gemini AI สร้างลุคพร้อมแมตช์ Accessories
         </button>
       </div>
 
-      <!-- AI Result Card -->
       <div id="stylist-result-card" class="hidden glass-card rounded-3xl p-6 sm:p-8 border-2 border-[#99c0d1] shadow-md space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-bold text-xl text-[#2d3748]">✨ ลุคที่ AI จัดให้คุณ</h3>
-          <span class="bg-[#d5e2c7] text-[#2d3748] text-xs font-bold px-3 py-1 rounded-full">คัดจากของที่พร้อมใส่</span>
+          <h3 id="stylist-result-title" class="font-bold text-xl text-[#2d3748]">✨ ลุคที่ AI จัดให้คุณ</h3>
+          <span id="stylist-source-badge" class="bg-[#d5e2c7] text-[#2d3748] text-xs font-bold px-3 py-1 rounded-full">Powered by Gemini</span>
         </div>
 
-        <div id="stylist-result-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="stylist-result-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
         <div class="bg-[#ffedd9]/70 rounded-2xl p-4 border border-[#ffedd9]">
           <h4 class="font-bold text-sm text-[#2d3748]">คำแนะนำจาก AI Stylist</h4>
@@ -222,7 +204,7 @@
             ✓ ใส่ลุคนี้วันนี้ (ย้ายลงตะกร้า)
           </button>
           <button onclick="runAIStylist()" class="bg-white hover:bg-slate-50 text-[#2d3748] border border-slate-200 px-5 py-3.5 rounded-2xl font-bold text-sm transition">
-            🔄 จัดใหม่อีกครั้ง
+            🔄 ให้ AI จัดใหม่
           </button>
         </div>
       </div>
@@ -240,15 +222,8 @@
         </button>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div id="wardrobe-filters" class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-        <!-- Rendered by JS -->
-      </div>
-
-      <!-- Wardrobe Grid -->
-      <div id="wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="wardrobe-filters" class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide"></div>
+      <div id="wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- ==================== TAB 4: WORN BASKET ==================== -->
@@ -258,14 +233,12 @@
           <h1 class="text-2xl sm:text-3xl font-bold text-[#2d3748]">ตะกร้าใส่แล้ว</h1>
           <p class="text-sm text-slate-600 mt-1">ไอเทมที่เพิ่งใส่ไป จะยังไม่ถูก AI หยิบมาจัดซ้ำจนกว่าจะกดซักคืนเข้าตู้</p>
         </div>
-        <button onclick="washAllBasket()" id="wash-all-btn" class="bg-[#acd4ca] hover:bg-[#99c0d1] text-[#2d3748] px-5 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition">
+        <button onclick="washAllBasket()" class="bg-[#acd4ca] hover:bg-[#99c0d1] text-[#2d3748] px-5 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition">
           🫧 ซักทั้งหมด (คืนเข้าตู้)
         </button>
       </div>
 
-      <div id="basket-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="basket-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- ==================== TAB 5: PROFILE ==================== -->
@@ -320,7 +293,6 @@
         <p class="text-xs text-slate-500 mt-1">เลือกรูปจากอัลบั้ม แล้วระบุชื่อและหมวดหมู่</p>
       </div>
 
-      <!-- Image Picker -->
       <label class="block border-2 border-dashed border-[#99c0d1] bg-[#99c0d1]/10 hover:bg-[#99c0d1]/20 rounded-2xl p-5 text-center cursor-pointer transition">
         <img id="upload-preview" class="hidden w-32 h-32 object-cover rounded-2xl mx-auto mb-2 shadow-sm" alt="preview" />
         <div id="upload-placeholder">
@@ -353,8 +325,8 @@
             </select>
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700">โทนสีหลัก</label>
-            <input id="item-color-input" type="text" class="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#99c0d1]" placeholder="เช่น ขาว, ครีม, ฟ้า, เงิน" />
+            <label class="text-xs font-bold text-slate-700">โทนสี / สไตล์</label>
+            <input id="item-color-input" type="text" class="w-full mt-1 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#99c0d1]" placeholder="เช่น ขาว, ครีม, มินิมอล" />
           </div>
         </div>
       </div>
@@ -365,13 +337,13 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-[#2d3748] text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-lg"></div>
 
   <script>
-    // ==================== DATA & STATE ====================
     const STORAGE_KEY = 'chroma_closet_v3';
     const PROFILE_KEY = 'chroma_profile_v3';
+    const AI_ENDPOINT = '/.netlify/functions/stylist';
 
     const CATEGORIES = ['ทั้งหมด', 'เสื้อ', 'กางเกง', 'กระโปรง', 'เดรส', 'รองเท้า', 'หมวก', 'สร้อยคอ', 'ต่างหู', 'กำไล'];
     const ACCESSORY_CATS = ['หมวก', 'สร้อยคอ', 'ต่างหู', 'กำไล'];
@@ -400,13 +372,13 @@
 
     let wardrobe = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...DEFAULT_ITEMS];
     let profile = JSON.parse(localStorage.getItem(PROFILE_KEY)) || { name: 'ยดา', wornCount: 0, favCount: 0 };
+    let currentWeatherSummary = '29°C อากาศอุ่น';
 
     let activeCategory = 'ทั้งหมด';
     let currentTodayOutfit = [];
     let currentStylistOutfit = [];
     let pendingImageDataUrl = '';
 
-    // ==================== INIT ====================
     document.addEventListener('DOMContentLoaded', () => {
       initDateAndLuckyColor();
       fetchRealWeather();
@@ -429,15 +401,13 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    // ==================== DATE, LUCKY COLOR & REAL WEATHER ====================
     function initDateAndLuckyColor() {
       const now = new Date();
       const thaiMonths = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
-      const dayIdx = now.getDay();
-      const lucky = LUCKY_COLORS[dayIdx];
+      const lucky = LUCKY_COLORS[now.getDay()];
 
       document.getElementById('today-date-label').textContent = `วัน${lucky.day}ที่ ${now.getDate()} ${thaiMonths[now.getMonth()]}`;
       document.getElementById('lucky-color-title').textContent = lucky.name;
@@ -452,20 +422,11 @@
         const temp = Math.round(data.current.temperature_2m);
         const code = data.current.weather_code;
 
-        let emoji = '☀️';
-        let desc = 'แดดออก โปร่งสบาย';
-        let tip = 'เหมาะกับเสื้อผ้าโปร่ง ระบายอากาศดี';
+        let emoji = '☀️', desc = 'แดดออก โปร่งสบาย', tip = 'เหมาะกับเสื้อผ้าโปร่ง ระบายอากาศดี';
+        if (code >= 51) { emoji = '🌧️'; desc = 'มีฝนตก'; tip = 'แนะนำพกร่มและเลือกรองเท้าที่กันน้ำได้'; }
+        else if (code >= 2) { emoji = '⛅'; desc = 'มีเมฆบางส่วน'; tip = 'อากาศกำลังดี แมตช์ได้หลายสไตล์'; }
 
-        if (code >= 51) {
-          emoji = '🌧️';
-          desc = 'มีฝนตก';
-          tip = 'แนะนำพกร่มและเลือกรองเท้าที่กันน้ำได้';
-        } else if (code >= 2) {
-          emoji = '⛅';
-          desc = 'มีเมฆบางส่วน';
-          tip = 'อากาศกำลังดี แมตช์ได้หลายสไตล์';
-        }
-
+        currentWeatherSummary = `${temp}°C ${desc}`;
         document.getElementById('header-weather-icon').textContent = emoji;
         document.getElementById('header-weather-temp').textContent = `${temp}°C กรุงเทพฯ`;
         document.getElementById('weather-main').textContent = `${temp}°C, ${desc}`;
@@ -474,11 +435,9 @@
       } catch {
         document.getElementById('header-weather-temp').textContent = '29°C กรุงเทพฯ';
         document.getElementById('weather-main').textContent = '29°C, อากาศอุ่น';
-        document.getElementById('weather-tip').textContent = 'เลือกเสื้อผ้าที่ใส่สบาย ระบายอากาศดี';
       }
     }
 
-    // ==================== NAVIGATION ====================
     function switchTab(tab) {
       ['today', 'stylist', 'wardrobe', 'basket', 'profile'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -504,68 +463,71 @@
         activeMob.classList.add('text-[#2d3748]');
         activeMob.classList.remove('text-slate-500');
       }
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== SMART OUTFIT MATCHER ====================
-    function pickSmartOutfit(promptText = '') {
+    // ==================== REAL GEMINI AI CALL ====================
+    async function askGeminiStylist(promptText) {
       const readyItems = wardrobe.filter(i => i.status === 'ready');
-      if (readyItems.length === 0) return [];
+      if (!readyItems.length) {
+        return { items: [], title: 'ไม่มีเสื้อผ้าพร้อมใส่', advice: 'กรุณาไปกดซักเสื้อผ้าในตะกร้า หรือเพิ่มไอเทมใหม่ครับ', fromGemini: false };
+      }
 
-      const text = promptText.toLowerCase();
+      const lightWardrobe = readyItems.map(({ id, name, category, color }) => ({ id, name, category, color }));
 
+      try {
+        const res = await fetch(AI_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: promptText,
+            wardrobe: lightWardrobe,
+            weather: currentWeatherSummary
+          })
+        });
+
+        if (!res.ok) throw new Error('Backend unavailable');
+        const data = await res.json();
+
+        const matched = (data.selectedIds || [])
+          .map(id => readyItems.find(item => Number(item.id) === Number(id)))
+          .filter(Boolean);
+
+        if (matched.length > 0) {
+          return {
+            items: matched.slice(0, 4),
+            title: data.title || 'ลุคแนะนำโดย Gemini AI',
+            advice: data.advice || 'จับคู่ชุดให้เข้ากับโจทย์ของคุณเรียบร้อยครับ',
+            fromGemini: true
+          };
+        }
+        throw new Error('Empty AI selection');
+      } catch (err) {
+        const fallbackItems = pickLocalFallback(promptText, readyItems);
+        return {
+          items: fallbackItems,
+          title: promptText ? `ลุคสำหรับ: "${promptText}"` : 'ลุคแนะนำประจำวัน',
+          advice: `จัดชุดจากไอเทมที่พร้อมใส่ในตู้ของคุณ (${fallbackItems.map(i => i.name).join(' + ')}) — หมายเหตุ: หากต้องการให้ Gemini AI วิเคราะห์จริง ให้ตรวจสอบการตั้งค่า GEMINI_API_KEY บน Netlify ครับ`,
+          fromGemini: false
+        };
+      }
+    }
+
+    function pickLocalFallback(promptText, readyItems) {
+      const text = (promptText || '').toLowerCase();
       const pickFrom = (list) => {
         if (!list.length) return null;
         if (text) {
-          const scored = list.map(item => {
-            const haystack = `${item.name} ${item.category} ${item.color || ''}`.toLowerCase();
-            let score = 0;
-            text.split(/[\s,]+/).forEach(w => {
-              if (w.length >= 2 && haystack.includes(w)) score += 3;
-            });
-            return { item, score };
-          }).sort((a, b) => b.score - a.score);
-
-          if (scored[0].score > 0) return scored[0].item;
+          const hit = list.find(i => text.split(/[\s,]+/).some(w => w.length >= 2 && `${i.name} ${i.category} ${i.color}`.toLowerCase().includes(w)));
+          if (hit) return hit;
         }
         return list[Math.floor(Math.random() * list.length)];
       };
-
-      const dresses = readyItems.filter(i => i.category === 'เดรส');
-      const tops = readyItems.filter(i => i.category === 'เสื้อ');
-      const bottoms = readyItems.filter(i => i.category === 'กางเกง' || i.category === 'กระโปรง');
-      const shoes = readyItems.filter(i => i.category === 'รองเท้า');
-      const accessories = readyItems.filter(i => ACCESSORY_CATS.includes(i.category));
-
-      const outfit = [];
-
-      // Dress vs Top+Bottom
-      if (text.includes('เดรส') && dresses.length) {
-        outfit.push(pickFrom(dresses));
-      } else {
-        const top = pickFrom(tops);
-        const bottom = pickFrom(bottoms);
-        if (top) outfit.push(top);
-        if (bottom) outfit.push(bottom);
-      }
-
-      const shoe = pickFrom(shoes);
-      if (shoe) outfit.push(shoe);
-
-      // Accessories matching (supports specific mentions like หมวก, สร้อย, ต่างหู, กำไล)
-      const mentionedAccs = ACCESSORY_CATS.filter(cat => text.includes(cat) || (cat === 'สร้อยคอ' && text.includes('สร้อย')));
-      if (mentionedAccs.length > 0) {
-        mentionedAccs.forEach(cat => {
-          const match = pickFrom(accessories.filter(a => a.category === cat));
-          if (match && !outfit.includes(match)) outfit.push(match);
-        });
-      } else if (accessories.length > 0) {
-        const acc1 = pickFrom(accessories);
-        if (acc1) outfit.push(acc1);
-      }
-
-      return outfit.slice(0, 4);
+      const top = pickFrom(readyItems.filter(i => i.category === 'เสื้อ'));
+      const bottom = pickFrom(readyItems.filter(i => i.category === 'กางเกง' || i.category === 'กระโปรง' || i.category === 'เดรส'));
+      const shoe = pickFrom(readyItems.filter(i => i.category === 'รองเท้า'));
+      const acc = pickFrom(readyItems.filter(i => ACCESSORY_CATS.includes(i.category)));
+      return [top, bottom, shoe, acc].filter(Boolean).slice(0, 4);
     }
 
     function renderOutfitCards(containerId, items) {
@@ -583,28 +545,56 @@
       `).join('');
     }
 
-    function rerollTodayOutfit(promptText = '') {
-      currentTodayOutfit = pickSmartOutfit(promptText);
+    function rerollTodayOutfit() {
+      const readyItems = wardrobe.filter(i => i.status === 'ready');
+      currentTodayOutfit = pickLocalFallback('', readyItems);
       renderOutfitCards('today-outfit-grid', currentTodayOutfit);
       document.getElementById('today-fav-btn').textContent = '🤍';
-
-      if (promptText) {
-        document.getElementById('today-outfit-title').textContent = `ลุคสำหรับ: "${promptText}"`;
-        document.getElementById('today-outfit-reason').textContent = 'คัดเลือกเสื้อผ้าและเครื่องประดับที่พร้อมใส่ให้ตรงกับโจทย์ของคุณ';
-      } else {
-        document.getElementById('today-outfit-title').textContent = 'ลุคแนะนำประจำวัน';
-        document.getElementById('today-outfit-reason').textContent = 'จับคู่ไอเทมที่พร้อมใส่ในตู้ให้ลงตัวพร้อม Accessories';
-      }
+      document.getElementById('today-outfit-title').textContent = 'ลุคแนะนำประจำวัน';
+      document.getElementById('today-outfit-reason').textContent = 'จับคู่ไอเทมที่พร้อมใส่ในตู้ให้ลงตัวพร้อม Accessories';
     }
 
-    function runTodayPrompt() {
-      const val = document.getElementById('today-prompt-input').value.trim();
-      if (!val) {
-        showToast('พิมพ์ความต้องการก่อนกดจัดชุดนะครับ');
-        return;
-      }
-      rerollTodayOutfit(val);
-      showToast('✨ จัดชุดใหม่ตามโจทย์ของคุณแล้ว!');
+    async function runTodayPrompt() {
+      const input = document.getElementById('today-prompt-input');
+      const btn = document.getElementById('today-prompt-btn');
+      const val = input.value.trim();
+      if (!val) return showToast('พิมพ์ความต้องการก่อนกดจัดชุดนะครับ');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Gemini กำลังคิด...';
+
+      const result = await askGeminiStylist(val);
+      currentTodayOutfit = result.items;
+      renderOutfitCards('today-outfit-grid', currentTodayOutfit);
+      document.getElementById('today-outfit-title').textContent = result.title;
+      document.getElementById('today-outfit-reason').textContent = result.advice;
+
+      btn.disabled = false;
+      btn.textContent = '✨ ให้ AI จัดชุด';
+      showToast(result.fromGemini ? '✨ Gemini AI จัดชุดให้เรียบร้อย!' : '✨ จัดชุดจากระบบสำรองเรียบร้อย');
+    }
+
+    async function runAIStylist() {
+      const promptText = document.getElementById('stylist-prompt').value.trim();
+      if (!promptText) return showToast('กรุณาพิมพ์ความต้องการก่อนให้ AI วิเคราะห์ครับ');
+
+      const btn = document.getElementById('stylist-submit-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Gemini AI กำลังวิเคราะห์ตู้เสื้อผ้าของคุณ...';
+
+      const result = await askGeminiStylist(promptText);
+      currentStylistOutfit = result.items;
+
+      const card = document.getElementById('stylist-result-card');
+      card.classList.remove('hidden');
+      renderOutfitCards('stylist-result-grid', currentStylistOutfit);
+      document.getElementById('stylist-result-title').textContent = `✨ ${result.title}`;
+      document.getElementById('stylist-result-advice').textContent = result.advice;
+      document.getElementById('stylist-source-badge').textContent = result.fromGemini ? 'Powered by Gemini AI' : 'โหมดออฟไลน์สำรอง';
+
+      btn.disabled = false;
+      btn.textContent = '✨ ให้ Gemini AI สร้างลุคพร้อมแมตช์ Accessories';
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function toggleTodayFavorite() {
@@ -619,36 +609,13 @@
       }
     }
 
-    function runAIStylist() {
-      const promptText = document.getElementById('stylist-prompt').value.trim();
-      if (!promptText) {
-        showToast('กรุณาพิมพ์ความต้องการก่อนให้ AI วิเคราะห์ครับ');
-        return;
-      }
-
-      currentStylistOutfit = pickSmartOutfit(promptText);
-      const card = document.getElementById('stylist-result-card');
-      card.classList.remove('hidden');
-      renderOutfitCards('stylist-result-grid', currentStylistOutfit);
-
-      const names = currentStylistOutfit.map(i => i.name).join(' + ');
-      document.getElementById('stylist-result-advice').textContent =
-        currentStylistOutfit.length
-          ? `จากโจทย์ "${promptText}" แนะนำให้จับคู่ ${names} เพื่อคุมโทนให้ดูสมดุลและเข้ากับโอกาสที่คุณต้องการครับ`
-          : 'ตอนนี้ไม่มีไอเทมที่พร้อมใส่ในตู้ ลองกดซักไอเทมในตะกร้าหรือเพิ่มเสื้อผ้าใหม่นะครับ';
-
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
     function wearOutfit(source) {
       const outfit = source === 'stylist' ? currentStylistOutfit : currentTodayOutfit;
       if (!outfit.length) return;
-
       outfit.forEach(piece => {
         const found = wardrobe.find(w => w.id === piece.id);
         if (found) found.status = 'worn';
       });
-
       profile.wornCount += 1;
       saveData();
       renderWardrobe();
@@ -661,18 +628,12 @@
     function renderFilters() {
       const container = document.getElementById('wardrobe-filters');
       container.innerHTML = CATEGORIES.map(cat => {
-        const count = cat === 'ทั้งหมด'
-          ? wardrobe.length
-          : wardrobe.filter(i => i.category === cat).length;
+        const count = cat === 'ทั้งหมด' ? wardrobe.length : wardrobe.filter(i => i.category === cat).length;
         const active = cat === activeCategory;
         return `
           <button onclick="setFilter('${cat}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition shadow-sm ${
-            active
-              ? 'bg-[#2d3748] text-white'
-              : 'bg-white/90 text-slate-600 hover:bg-white'
-          }">
-            ${cat} (${count})
-          </button>
+            active ? 'bg-[#2d3748] text-white' : 'bg-white/90 text-slate-600 hover:bg-white'
+          }">${cat} (${count})</button>
         `;
       }).join('');
     }
@@ -685,9 +646,7 @@
 
     function renderWardrobe() {
       const grid = document.getElementById('wardrobe-grid');
-      const list = activeCategory === 'ทั้งหมด'
-        ? wardrobe
-        : wardrobe.filter(i => i.category === activeCategory);
+      const list = activeCategory === 'ทั้งหมด' ? wardrobe : wardrobe.filter(i => i.category === activeCategory);
 
       document.getElementById('ready-count').textContent = wardrobe.filter(i => i.status === 'ready').length;
       document.getElementById('total-count').textContent = wardrobe.length;
@@ -701,11 +660,9 @@
 
       grid.innerHTML = list.map(item => `
         <div class="glass-card p-3.5 rounded-3xl border border-white/70 shadow-sm flex flex-col justify-between relative">
-          <!-- ปุ่มลบชัดเจน -->
           <button onclick="deleteItem(${item.id})" class="absolute top-5 right-5 z-10 bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md transition">
             🗑️ ลบ
           </button>
-
           <div>
             <img src="${item.image}" alt="${item.name}" class="w-full h-44 object-cover arch-img mb-3" />
             <h4 class="font-bold text-sm text-[#2d3748] line-clamp-1">${item.name}</h4>
@@ -714,7 +671,6 @@
               ${item.color ? `<span class="text-[10px] text-slate-500 truncate">${item.color.split(' ')[0]}</span>` : ''}
             </div>
           </div>
-
           <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between text-xs">
             <span class="font-bold ${item.status === 'ready' ? 'text-emerald-700' : 'text-amber-600'}">
               ● ${item.status === 'ready' ? 'พร้อมใส่' : 'อยู่ในตะกร้า'}
@@ -772,16 +728,8 @@
 
     function washAllBasket() {
       let changed = false;
-      wardrobe.forEach(i => {
-        if (i.status === 'worn') {
-          i.status = 'ready';
-          changed = true;
-        }
-      });
-      if (!changed) {
-        showToast('ไม่มีไอเทมในตะกร้าให้ซักครับ');
-        return;
-      }
+      wardrobe.forEach(i => { if (i.status === 'worn') { i.status = 'ready'; changed = true; } });
+      if (!changed) return showToast('ไม่มีไอเทมในตะกร้าให้ซักครับ');
       saveData();
       renderWardrobe();
       renderBasket();
@@ -799,11 +747,8 @@
       showToast('🗑️ ลบไอเทมเรียบร้อยแล้ว');
     }
 
-    // ==================== UPLOAD MODAL (WITH AUTO COMPRESS) ====================
-    function openUploadModal() {
-      document.getElementById('upload-modal').classList.remove('hidden');
-    }
-
+    // ==================== UPLOAD ====================
+    function openUploadModal() { document.getElementById('upload-modal').classList.remove('hidden'); }
     function closeUploadModal() {
       document.getElementById('upload-modal').classList.add('hidden');
       pendingImageDataUrl = '';
@@ -817,19 +762,16 @@
     function handleImageSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
           const maxSide = 480;
-          let w = img.width;
-          let h = img.height;
+          let w = img.width, h = img.height;
           if (w > h && w > maxSide) { h *= maxSide / w; w = maxSide; }
           else if (h > maxSide) { w *= maxSide / h; h = maxSide; }
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = w; canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           pendingImageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
 
@@ -847,22 +789,12 @@
       const name = document.getElementById('item-name-input').value.trim();
       const category = document.getElementById('item-category-input').value;
       const color = document.getElementById('item-color-input').value.trim();
+      if (!name) return showToast('กรุณากรอกชื่อไอเทมก่อนบันทึกครับ');
 
-      if (!name) {
-        showToast('กรุณากรอกชื่อไอเทมก่อนบันทึกครับ');
-        return;
-      }
-
-      const newItem = {
-        id: Date.now(),
-        name,
-        category,
-        color,
-        status: 'ready',
+      wardrobe.unshift({
+        id: Date.now(), name, category, color, status: 'ready',
         image: pendingImageDataUrl || 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=400&q=80'
-      };
-
-      wardrobe.unshift(newItem);
+      });
       saveData();
       renderWardrobe();
       rerollTodayOutfit();
