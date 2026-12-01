@@ -32,10 +32,14 @@
     }
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-/* เพิ่มพื้นที่ด้านล่างบนมือถือให้เลื่อนหนีป้าย Netlify ได้ */
+/* ดันไอคอนเมนูด้านล่างขึ้นเหนือป้าย Powered by Netlify บนมือถือ */
 @media (max-width: 768px) {
   body {
-    padding-bottom: 80px !important;
+    padding-bottom: 130px !important;
+  }
+  .bottom-0, [class*="bottom-nav"], [class*="mobile-nav"] {
+    padding-bottom: 56px !important;
+    height: auto !important;
   }
 }
   </style>
