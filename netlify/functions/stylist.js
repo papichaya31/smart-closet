@@ -37,7 +37,7 @@ exports.handler = async (event) => {
 ตู้เสื้อผ้า: ${JSON.stringify(wardrobe)}`;
 
     const response = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lastest:generateContent',
       {
         method: 'POST',
         headers: {
