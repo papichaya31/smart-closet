@@ -104,7 +104,7 @@
       <div class="glass-card rounded-3xl p-6 border border-white/70 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <span id="today-date-label" class="inline-block text-xs font-bold bg-[#ffedd9] text-slate-700 px-3 py-1 rounded-full">กำลังโหลดวันที่...</span>
-          <h1 class="text-2xl sm:text-3xl font-bold mt-2 text-[#2d3748]">สวัสดี, <span id="greeting-name">ยดา</span>!</h1>
+          <h1 class="text-2xl sm:text-3xl font-bold mt-2 text-[#2d3748]">สวัสดี, <span id="greeting-name"></span>!</h1>
           <p class="text-sm text-slate-600 mt-1">วันนี้จะไปไหน พิมพ์บอก Gemini AI ให้ช่วยหยิบชุดที่พร้อมใส่ในตู้ได้เลย</p>
         </div>
         <button onclick="rerollTodayOutfit()" class="bg-[#99c0d1] hover:bg-[#82b0c4] text-white px-5 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition">
@@ -843,5 +843,88 @@
       showToast('🔄 รีเซ็ตข้อมูลเรียบร้อยแล้ว');
     }
   </script>
+<!-- ===== ระบบล็อกอินตั้งชื่อผู้ใช้ (CHROMA) ===== -->
+<div id="chroma-login-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.45); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#ffffff; width:100%; max-width:360px; border-radius:24px; padding:28px 24px; box-shadow:0 20px 40px rgba(0,0,0,0.12); text-align:center; font-family:inherit;">
+    <div style="width:52px; height:52px; border-radius:50%; background:#d9ece7; color:#2d3748; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:22px;">✨</div>
+    <h3 style="margin:0 0 6px; font-size:20px; font-weight:700; color:#2d3748;">ยินดีต้อนรับสู่ CHROMA</h3>
+    <p style="margin:0 0 18px; font-size:13px; color:#64748b;">กรอกชื่อของคุณเพื่อเริ่มใช้งานตู้เสื้อผ้า AI</p>
+    <input id="chroma-username-input" type="text" placeholder="เช่น มิน, เฟิร์น, ยดา..." maxlength="20"
+      style="width:100%; box-sizing:border-box; padding:12px 16px; border-radius:14px; border:1.5px solid #cbd5e1; font-size:15px; outline:none; margin-bottom:14px; text-align:center;" />
+    <button id="chroma-login-btn"
+      style="width:100%; padding:12px; border-radius:14px; border:none; background:#2d3748; color:#ffffff; font-size:15px; font-weight:600; cursor:pointer;">
+      เข้าใช้งาน
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'chroma_user_name';
+  const modal = document.getElementById('chroma-login-modal');
+  const input = document.getElementById('chroma-username-input');
+  const btn = document.getElementById('chroma-login-btn');
+
+  function openLoginModal() {
+    input.value = localStorage.getItem(STORAGE_KEY) || '';
+    modal.style.display = 'flex';
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function applyUserName(name) {
+    const cleanName = name.trim();
+    if (!cleanName) return;
+    const initial = cleanName.charAt(0).toUpperCase();
+
+    // 1. เปลี่ยนคำทักทาย "สวัสดี, ...!" และทำให้กดเพื่อเปลี่ยนชื่อได้
+    document.querySelectorAll('h1, h2, h3, p, span, div').forEach((el) => {
+      if (el.children.length === 0 && el.textContent.trim().startsWith('สวัสดี,')) {
+        el.textContent = `สวัสดี, ${cleanName}!`;
+        el.style.cursor = 'pointer';
+        el.title = 'คลิกเพื่อเปลี่ยนชื่อผู้ใช้';
+        el.onclick = openLoginModal;
+      }
+    });
+
+    // 2. เปลี่ยนตัวอักษรในปุ่มวงกลมโปรไฟล์มุมขวาบน
+    document.querySelectorAll('header button, nav button, .rounded-full').forEach((el) => {
+      const txt = el.textContent.trim();
+      if (el.children.length === 0 && txt.length === 1 && el.offsetWidth >= 28 && el.offsetWidth <= 50) {
+        if (!['+', '×', '✕', '✓'].includes(txt)) {
+          el.textContent = initial;
+          el.title = `บัญชี: ${cleanName} (คลิกเพื่อเปลี่ยนชื่อ)`;
+          el.onclick = openLoginModal;
+        }
+      }
+    });
+  }
+
+  function saveAndClose() {
+    const name = input.value.trim();
+    if (!name) {
+      input.style.borderColor = '#ef4444';
+      return;
+    }
+    input.style.borderColor = '#cbd5e1';
+    localStorage.setItem(STORAGE_KEY, name);
+    applyUserName(name);
+    modal.style.display = 'none';
+  }
+
+  btn.addEventListener('click', saveAndClose);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') saveAndClose();
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedName = localStorage.getItem(STORAGE_KEY);
+    if (savedName) {
+      applyUserName(savedName);
+    } else {
+      openLoginModal();
+    }
+  });
+})();
+</script>
 </body>
 </html>
