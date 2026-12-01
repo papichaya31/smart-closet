@@ -843,6 +843,20 @@
       showToast('🔄 รีเซ็ตข้อมูลเรียบร้อยแล้ว');
     }
   </script>
+<div id="chroma-login-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.45); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#ffffff; width:100%; max-width:360px; border-radius:24px; padding:28px 24px; box-shadow:0 20px 40px rgba(0,0,0,0.12); text-align:center; font-family:inherit;">
+    <div style="width:52px; height:52px; border-radius:50%; background:#d9ece7; color:#2d3748; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:22px;">✨</div>
+    <h3 style="margin:0 0 6px; font-size:20px; font-weight:700; color:#2d3748;">ยินดีต้อนรับสู่ CHROMA</h3>
+    <p style="margin:0 0 18px; font-size:13px; color:#64748b;">กรอกชื่อของคุณเพื่อเริ่มใช้งานตู้เสื้อผ้า AI</p>
+    <input id="chroma-username-input" type="text" placeholder="พิมพ์ชื่อที่ต้องการ..." maxlength="20"
+      style="width:100%; box-sizing:border-box; padding:12px 16px; border-radius:14px; border:1.5px solid #cbd5e1; font-size:15px; outline:none; margin-bottom:14px; text-align:center;" />
+    <button id="chroma-login-btn"
+      style="width:100%; padding:12px; border-radius:14px; border:none; background:#2d3748; color:#ffffff; font-size:15px; font-weight:600; cursor:pointer;">
+      เข้าใช้งาน
+    </button>
+  </div>
+</div>
+
 <script>
 (function () {
   const STORAGE_KEY = 'chroma_user_name';
@@ -852,6 +866,7 @@
   let activeName = localStorage.getItem(STORAGE_KEY) || '';
 
   function openLoginModal() {
+    if (!modal || !input) return;
     input.value = localStorage.getItem(STORAGE_KEY) || '';
     modal.style.display = 'flex';
     setTimeout(() => input.focus(), 50);
@@ -862,7 +877,6 @@
     if (!cleanName) return;
     const initial = cleanName.charAt(0).toUpperCase();
 
-    // 1. กวาดหาข้อความที่มีคำว่า "ยดา" หรือชื่อที่เคยเปลี่ยนไว้ (ข้ามหน้าต่างล็อกอิน)
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     let node;
     while ((node = walker.nextNode())) {
@@ -880,7 +894,6 @@
       }
     }
 
-    // 2. เปลี่ยนตัวอักษรในวงกลมโปรไฟล์มุมขวาบน (จาก "ย" เป็นอักษรตัวแรกของชื่อใหม่)
     document.querySelectorAll('button, div, span').forEach((el) => {
       if (el.closest('#chroma-login-modal')) return;
       const txt = el.textContent.trim();
@@ -911,12 +924,13 @@
     modal.style.display = 'none';
   }
 
-  btn.addEventListener('click', saveAndClose);
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') saveAndClose();
-  });
+  if (btn && input) {
+    btn.addEventListener('click', saveAndClose);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveAndClose();
+    });
+  }
 
-  // ดักจับกรณีโค้ดเดิมของเว็บรีเรนเดอร์หน้าจอแล้วชื่อเด้งกลับ
   const observer = new MutationObserver(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) applyUserName(saved);
@@ -938,7 +952,6 @@
     init();
   }
 })();
-</script>
 </script>
 </body>
 </html>
